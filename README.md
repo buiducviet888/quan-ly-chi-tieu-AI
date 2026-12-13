@@ -22,26 +22,51 @@
 
 ## Cấu trúc dự án
 
-```text
-QuanLyChiTieuAI.Api/
-├── Controllers/
-│   ├── AiAdvisorController.cs
-│   ├── NguoiDungController.cs
-│   └── ...
-├── Data/
-│   └── QuanLyChiTieuAIDbContext.cs
-├── Lenh/
-├── appsettings.json
-└── quan-ly-chi-tieu-ui/
-    └── src/
-        ├── components/
-        │   ├── AiAdvisorChatWidget.jsx
-        │   ├── AuthScreen.jsx
-        │   ├── BudgetProgressPanel.jsx
-        │   ├── DailyCalendarLedger.jsx
-        │   ├── FinancialAnalysisPanel.jsx
-        │   ├── SmartGoalsPanel.jsx
-        │   └── UserSecurityModal.jsx
-        ├── utils/
-        │   └── financeAiEngine.js
-        └── App.jsx
+    QuanLyChiTieuAI.Api/
+    ├── Controllers/
+    │   ├── AiAdvisorController.cs
+    │   ├── NguoiDungController.cs
+    │   └── ...
+    ├── Data/
+    │   └── QuanLyChiTieuAIDbContext.cs
+    ├── Lenh/
+    ├── appsettings.json
+    └── quan-ly-chi-tieu-ui/
+        └── src/
+            ├── components/
+            │   ├── AiAdvisorChatWidget.jsx
+            │   ├── AuthScreen.jsx
+            │   ├── BudgetProgressPanel.jsx
+            │   ├── DailyCalendarLedger.jsx
+            │   ├── FinancialAnalysisPanel.jsx
+            │   ├── SmartGoalsPanel.jsx
+            │   └── UserSecurityModal.jsx
+            ├── utils/
+            │   └── financeAiEngine.js
+            └── App.jsx
+
+## Hướng dẫn cài đặt và chạy
+
+### 1. Cấu hình và chạy Backend (ASP.NET Core)
+
+Mở `appsettings.json` tại thư mục gốc `QuanLyChiTieuAI.Api/` và kiểm tra các mục:
+
+- `ConnectionStrings:DefaultConnection`: chuỗi kết nối tới cơ sở dữ liệu `QuanLyChiTieuAI` trên SQL Server.
+- `Groq:ApiKey` và `Groq:Model`: khóa API và mô hình Groq (`openai/gpt-oss-20b`).
+- `SmtpSettings`: cấu hình `Host` (`smtp.gmail.com`), `Port` (`587`), `SenderEmail`, `SenderName` và `AppPassword` (Mật khẩu ứng dụng Gmail 16 ký tự).
+
+Chạy ứng dụng backend từ Visual Studio hoặc PowerShell:
+
+    dotnet run
+
+### 2. Cài đặt và chạy Frontend (React)
+
+Mở terminal tại thư mục `quan-ly-chi-tieu-ui` và chạy:
+
+    npm install
+    npm run dev
+
+## Lưu ý bảo mật
+
+- Không commit mật khẩu ứng dụng Gmail thật, khóa API cá nhân hoặc chuỗi kết nối nhạy cảm lên kho lưu trữ công khai.
+- Kiểm tra kỹ `git status` trước khi đẩy mã nguồn mới lên GitHub (`https://github.com/buiducviet888/quan-ly-chi-tieu-AI`).
